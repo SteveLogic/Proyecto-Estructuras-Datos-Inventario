@@ -74,7 +74,7 @@ public class Grafo {
         }
 
         Collections.reverse(camino);
-        if (camino.getFirst().equals(inicio)) {
+        if (camino.get(0).equals(inicio)) {
             return camino;
         }
 
