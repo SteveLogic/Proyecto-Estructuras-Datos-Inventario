@@ -20,6 +20,10 @@ public class Main {
     Scanner scanner = new Scanner(System.in);
     Tienda tienda = new Tienda();
 
+    // Temporal: usar tienda.getGrafo() cuando se integre la rama de Monica.
+    Grafo grafo = new Grafo();
+    cargarMapaInicial(grafo);
+
     int opcion;
 
     do {
@@ -35,7 +39,10 @@ public class Main {
         System.out.println("3. Mostrar inventario");
         System.out.println("4. Mostrar cola de clientes");
         System.out.println("5. Atender siguiente cliente");
-        System.out.println("6. Salir");
+        System.out.println("6. Agregar ubicacion al mapa");
+        System.out.println("7. Agregar conexion entre ubicaciones");
+        System.out.println("8. Mostrar mapa de ubicaciones");
+        System.out.println("9. Salir");
 
         System.out.println(AZUL + "====================================" + RESET);
 
@@ -144,7 +151,6 @@ public class Main {
                         MORADO + "====================================" + RESET
                 );
 
-                System.out.print("Nombre del cliente: ");
                 String nombreCliente = leerTexto(scanner,"Nombre del cliente: ");
                 String identificacion = leerTexto(scanner,"Identificacion: ");
 
@@ -349,6 +355,54 @@ public class Main {
                 pausar(scanner);
                 break;
             case 6:
+                limpiarPantalla();
+                System.out.println(CIAN + "===== AGREGAR UBICACION =====" + RESET);
+                String ubicacion = leerTexto(scanner, "Nombre de la ubicacion: ");
+
+                try {
+                    grafo.agregarVertice(ubicacion);
+                    System.out.println(VERDE + "Ubicacion disponible en el mapa." + RESET);
+                } catch (IllegalArgumentException e) {
+                    System.out.println(ROJO + e.getMessage() + RESET);
+                }
+
+                pausar(scanner);
+                break;
+
+            case 7:
+                limpiarPantalla();
+                System.out.println(CIAN + "===== AGREGAR CONEXION =====" + RESET);
+                grafo.mostrarGrafo();
+                String origen = leerTexto(scanner, "Ubicacion de origen: ");
+                String destino = leerTexto(scanner, "Ubicacion de destino: ");
+
+                if (origen.equalsIgnoreCase(destino)) {
+                    System.out.println(ROJO + "El origen y el destino deben ser diferentes." + RESET);
+                    pausar(scanner);
+                    break;
+                }
+
+                int distancia = leerDistancia(scanner);
+
+                try {
+                    grafo.agregarArista(origen, destino, distancia);
+                    System.out.println(VERDE + "Solicitud de conexion procesada." + RESET);
+                } catch (IllegalArgumentException e) {
+                    System.out.println(ROJO + e.getMessage() + RESET);
+                }
+
+                pausar(scanner);
+                break;
+
+            case 8:
+                limpiarPantalla();
+                System.out.println(CIAN + "===== MAPA DE UBICACIONES =====" + RESET);
+                System.out.println("Distancias en kilometros (valores ficticios).\n");
+                grafo.mostrarGrafo();
+                pausar(scanner);
+                break;
+
+            case 9:
                 System.out.println(
                         AZUL + "\nSaliendo del sistema..." + RESET
                 );
@@ -362,10 +416,33 @@ public class Main {
                 pausar(scanner);
         }
 
-    } while (opcion != 6);
+    } while (opcion != 9);
 }
 
 
+
+    // Carga el mapa basico de entregas con distancias ficticias.
+    private static void cargarMapaInicial(Grafo grafo) {
+        grafo.agregarVertice("San Jose");
+        grafo.agregarArista("San Jose", "Escazu", 8);
+        grafo.agregarArista("San Jose", "Heredia", 15);
+        grafo.agregarArista("Escazu", "Heredia", 12);
+        grafo.agregarArista("Escazu", "Santa Ana", 5);
+        grafo.agregarArista("San Jose", "Santa Ana", 20);
+        grafo.agregarArista("Heredia", "Alajuela", 10);
+        grafo.agregarArista("San Jose", "Alajuela", 22);
+    }
+
+    // Las conexiones entre ubicaciones distintas deben tener una distancia positiva.
+    private static int leerDistancia(Scanner scanner) {
+        while (true) {
+            int distancia = leerEntero(scanner, "Distancia en kilometros: ");
+            if (distancia > 0 && distancia < Integer.MAX_VALUE) {
+                return distancia;
+            }
+            System.out.println(ROJO + "Ingrese una distancia positiva menor que 2147483647." + RESET);
+        }
+    }
 
     public static void pausar(Scanner scanner) {
         System.out.println("\nPresione ENTER para volver al menu principal...");
