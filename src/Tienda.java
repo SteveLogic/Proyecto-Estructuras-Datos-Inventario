@@ -3,11 +3,26 @@ public class Tienda {
     // Atributos
     private ArbolProductos inventario;
     private ColaClientes colaClientes;
+    private final String ubicacion;
+    private final Grafo grafo;
 
     // Constructor
     public Tienda() {
+        this("San Jose");
+    }
+
+    public Tienda(String ubicacion) {
+
+        if (ubicacion == null || ubicacion.isBlank()) {
+            throw new IllegalArgumentException(
+                    "La ubicación de la tienda no puede estar vacía.");
+        }
+
+        this.ubicacion = ubicacion.trim();
         this.inventario = new ArbolProductos();
         this.colaClientes = new ColaClientes();
+        this.grafo = new Grafo();
+        this.grafo.agregarVertice(this.ubicacion);
     }
 
     // Agregar un producto al inventario
@@ -36,6 +51,18 @@ public class Tienda {
     public ArbolProductos getInventario() {
         return inventario;
     }
+
+    // Obtener la ubicación de la tienda
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
+
+    // Obtener el grafo de ubicaciones de la tienda
+    public Grafo getGrafo() {
+        return grafo;
+    }
+
     // Agregar un cliente a la cola de atención
     public void encolarCliente(Cliente cliente) {
         colaClientes.encolar(cliente);
@@ -132,6 +159,5 @@ public class Tienda {
 
         return true;
     }
-
 
 }
