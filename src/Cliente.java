@@ -10,6 +10,7 @@ public class Cliente {
     private String identificacion;
     private int prioridad;
     private ListaProductos carrito;
+    private String ubicacion;
 
     // Métodos
     // Constructor
@@ -19,6 +20,14 @@ public class Cliente {
         this.identificacion = identificacion;
         setPrioridad(prioridad);
         this.carrito = new ListaProductos();
+    }
+
+    // Constructor que incluye la ubicación del cliente
+    public Cliente(String nombre, String identificacion,
+                   int prioridad, String ubicacion) {
+
+        this(nombre, identificacion, prioridad);
+        setUbicacion(ubicacion);
     }
 
     // Operaciones
@@ -61,6 +70,8 @@ public class Cliente {
         return carrito;
     }
 
+    public String getUbicacion() {return ubicacion; }
+
     // Setters
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -83,11 +94,24 @@ public class Cliente {
         this.carrito = carrito;
     }
 
+
+    // Se valida y asigna la ubicación del cliente
+    public void setUbicacion(String ubicacion) {
+
+        if (ubicacion == null || ubicacion.isBlank()) {
+            throw new IllegalArgumentException(
+                    "La ubicación del cliente no puede estar vacía.");
+        }
+
+        this.ubicacion = ubicacion.trim();
+    }
+
     // toString
     @Override
     public String toString() {
         return "Nombre: " + nombre
                 + " - Identificación: " + identificacion
-                + " - Prioridad: " + prioridad + " (" + getTipoCliente() + ")";
+                + " - Prioridad: " + prioridad + " (" + getTipoCliente() + ")"
+                + " - Ubicación: " + (ubicacion == null ? "Sin asignar" : ubicacion);
     }
 }
