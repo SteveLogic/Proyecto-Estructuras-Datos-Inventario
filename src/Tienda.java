@@ -63,8 +63,32 @@ public class Tienda {
         return grafo;
     }
 
+
     // Agregar un cliente a la cola de atención
+    // y registrar automáticamente su ubicación en el grafo
     public void encolarCliente(Cliente cliente) {
+
+        // Validar que el cliente exista
+        if (cliente == null) {
+            throw new IllegalArgumentException(
+                    "El cliente no puede ser nulo.");
+        }
+
+        // Validar que el cliente tenga una ubicación
+        if (cliente.getUbicacion() == null
+                || cliente.getUbicacion().isBlank()) {
+            throw new IllegalArgumentException(
+                    "El cliente debe tener una ubicación asignada.");
+        }
+
+        // Registrar la ubicación en el grafo
+        grafo.agregarVertice(cliente.getUbicacion());
+
+        // Asignar al cliente el nombre registrado en el grafo
+        cliente.setUbicacion(
+                grafo.obtenerUbicacion(cliente.getUbicacion()));
+
+        // Agregar el cliente a la cola de atención
         colaClientes.encolar(cliente);
     }
 
