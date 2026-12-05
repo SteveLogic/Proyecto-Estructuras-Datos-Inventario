@@ -97,8 +97,28 @@ public class Tienda {
         return colaClientes.verSiguiente();
     }
 
-    // Atender al siguiente cliente
+
+    // Atender al siguiente cliente si existe una ruta
+    // entre la tienda y su ubicación
     public Cliente atenderSiguienteCliente() {
+
+        // Consultar el siguiente cliente sin retirarlo de la cola
+        Cliente cliente = colaClientes.verSiguiente();
+
+        // Validar si la cola está vacía
+        if (cliente == null) {
+            return null;
+        }
+
+        // Validar que exista una ruta hacia el cliente
+        if (!grafo.existeRuta(this.ubicacion, cliente.getUbicacion())) {
+            throw new IllegalStateException(
+                    "No existe una ruta desde " + this.ubicacion
+                            + " hasta " + cliente.getUbicacion()
+                            + ". El cliente permanece en la cola.");
+        }
+
+        // Atender al cliente y retirarlo de la cola
         return colaClientes.atender();
     }
 
