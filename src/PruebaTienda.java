@@ -129,20 +129,33 @@ public class PruebaTienda {
         Cliente cliente1 = new Cliente(
                 "Steven",
                 "111",
-                Cliente.PRIORIDAD_BASICO
+                Cliente.PRIORIDAD_BASICO,
+                "Alajuela"
         );
 
         Cliente cliente2 = new Cliente(
                 "Monica",
                 "222",
-                Cliente.PRIORIDAD_PREMIUM
+                Cliente.PRIORIDAD_PREMIUM,
+                "Curridabat"
         );
 
         Cliente cliente3 = new Cliente(
                 "Danny",
                 "333",
-                Cliente.PRIORIDAD_AFILIADO
+                Cliente.PRIORIDAD_AFILIADO,
+                "Desamparados"
         );
+
+        // Agregar conexiones al grafo de la tienda
+        tienda.getGrafo().agregarArista(
+                tienda.getUbicacion(), "Alajuela", 22);
+
+        tienda.getGrafo().agregarArista(
+                tienda.getUbicacion(), "Curridabat", 7);
+
+        tienda.getGrafo().agregarArista(
+                tienda.getUbicacion(), "Desamparados", 8);
 
                 // Agregar productos a los carritos desde el inventario
         tienda.agregarProductoAlCarrito(

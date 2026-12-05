@@ -7,13 +7,24 @@ public class PruebaColaClientes {
         System.out.println("Atender con la cola vacía:");
         cola.atender();
 
-        // Se crean clientes con distintas prioridades
-        Cliente ana = new Cliente("Ana", "101", Cliente.PRIORIDAD_BASICO);
-        Cliente bruno = new Cliente("Bruno", "102", Cliente.PRIORIDAD_AFILIADO);
-        Cliente carla = new Cliente("Carla", "103", Cliente.PRIORIDAD_BASICO);
-        Cliente diego = new Cliente("Diego", "104", Cliente.PRIORIDAD_PREMIUM);
-        Cliente elena = new Cliente("Elena", "105", Cliente.PRIORIDAD_AFILIADO);
-        Cliente fabian = new Cliente("Fabian", "106", Cliente.PRIORIDAD_PREMIUM);
+        // Se crean clientes con distintas prioridades y ubicaciones
+        Cliente ana = new Cliente("Ana", "101",
+                Cliente.PRIORIDAD_BASICO, "Aserri");
+
+        Cliente bruno = new Cliente("Bruno", "102",
+                Cliente.PRIORIDAD_AFILIADO, "Belen");
+
+        Cliente carla = new Cliente("Carla", "103",
+                Cliente.PRIORIDAD_BASICO, "Puriscal");
+
+        Cliente diego = new Cliente("Diego", "104",
+                Cliente.PRIORIDAD_PREMIUM, "Santa Ana");
+
+        Cliente elena = new Cliente("Elena", "105",
+                Cliente.PRIORIDAD_AFILIADO, "Tres Rios");
+
+        Cliente fabian = new Cliente("Fabian", "106",
+                Cliente.PRIORIDAD_PREMIUM, "San Ramon");
 
         // Se agregan productos al carrito de un cliente
         diego.agregarAlCarrito(new Producto("Leche", 1200, "Lácteos", "2026-12-15", 2));
@@ -49,7 +60,7 @@ public class PruebaColaClientes {
         // Se prueba una prioridad inválida
         System.out.println("\nPrueba de prioridad inválida:");
         try {
-            new Cliente("Error", "999", 5);
+            new Cliente("Error", "999", 5, "Guadalupe");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
